@@ -4,7 +4,7 @@
 
 你不需要会写代码。日常只需要：复制模板、改文字、保存、提交到 GitHub。Cloudflare 会自动重新发布。
 
-当前站点地址（占位）：<https://blog-yangfa.pages.dev>
+当前站点地址：<https://blog-dh2.pages.dev>
 
 ---
 
@@ -118,10 +118,10 @@ npm run preview
 
 站点正式地址只写在一个地方：`astro.config.mjs` 里的 `SITE_URL`。
 
-现在是占位值：
+现在是：
 
 ```js
-const SITE_URL = 'https://blog-yangfa.pages.dev';
+const SITE_URL = 'https://blog-dh2.pages.dev';
 ```
 
 绑定自定义域名后，把它改成 `https://你的域名`，再提交一次。规范链接、网站地图、RSS 和分享卡片都会跟着更新。
