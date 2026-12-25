@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { AUTHOR_NAME, SITE_TITLE } from '../../consts';
+import { getPublishedPosts, postHref, tagHref, type BlogPost } from '../../utils/posts';
+import { readingTimeMinutes } from '../../utils/reading-time';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: posts[index - 1] ?? null,
+      older: posts[index + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  newer: BlogPost | null;
+  older: BlogPost | null;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingTimeMinutes(post.body ?? '');
+const canonical = new URL(postHref(post), Astro.site).href;
+const hero = post.data.heroImage;
+const imageUrl = hero ? new URL(hero.src, Astro.site).href : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: 'zh-CN',
+  mainEntityOfPage: canonical,
+  author: {
+    '@type': 'Person',
+    name: AUTHOR_NAME,
+    url: Astro.site?.href,
+  },
+  publisher: {
+    '@type': 'Person',
+    name: AUTHOR_NAME,
+  },
+  keywords: post.data.tags.join(', '),
+  image: imageUrl ?? new URL('/og-default.png', Astro.site).href,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: SITE_TITLE,
+    url: Astro.site?.href,
+  },
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  image={hero?.src}
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate ?? post.data.pubDate}
+  tags={post.data.tags}
+  jsonLd={jsonLd}
+>
+  <article class="wrap">
+    <header class="prose">
+      <h1 class="page-title">{post.data.title}</h1>
+      <p class="post-meta">
+        <FormattedDate date={post.data.pubDate} />
+        {
+          post.data.updatedDate && (
+            <span>
+              更新于 <FormattedDate date={post.data.updatedDate} />
+            </span>
+          )
+        }
+        <span>约 {minutes} 分钟</span>
+      </p>
+      {
+        post.data.tags.length > 0 && (
+          <ul class="tag-list">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a href={tagHref(tag)}>{tag}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      hero && (
+        <Image
+          class="hero-image"
+          src={hero}
+          alt={post.data.title}
+          widths={[720, 1200]}
+          sizes="(max-width: 768px) 100vw, 720px"
+        />
+      )
+    }
+
+    <div class="prose" style="margin-top: 1.4rem;">
+      <Content />
+    </div>
+
+    <nav class="post-nav" aria-label="相邻文章">
+      {
+        newer ? (
+          <a href={postHref(newer)}>
+            <small>上一篇</small>
+            {newer.data.title}
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+      {
+        older ? (
+          <a class="next" href={postHref(older)}>
+            <small>下一篇</small>
+            {older.data.title}
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+    </nav>
+  </article>
+</BaseLayout>

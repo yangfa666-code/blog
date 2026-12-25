@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import {
+  AUTHOR_BIO,
+  AUTHOR_NAME,
+  GITHUB_URL,
+  SITE_DESCRIPTION,
+  SITE_TAGLINE,
+  SITE_TITLE,
+  X_URL,
+} from '../consts';
+import { getPublishedPosts } from '../utils/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 5);
+const site = Astro.site?.href ?? '';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: site,
+    inLanguage: 'zh-CN',
+    author: {
+      '@type': 'Person',
+      name: AUTHOR_NAME,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: AUTHOR_NAME,
+    url: site,
+    description: AUTHOR_BIO,
+    sameAs: [X_URL, GITHUB_URL],
+    jobTitle: 'AI practitioner, Google B2B SEO consultant',
+  },
+];
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={jsonLd}>
+  <div class="wrap">
+    <section class="hero">
+      <h1>{SITE_TITLE}</h1>
+      <p>{SITE_TAGLINE}</p>
+      <p style="margin-top: 0.8rem;">
+        你好，我是 {AUTHOR_NAME}。这里记录我把 AI 用进 SEO、外贸拓客和日常自动化的过程。
+        <a href="/about">了解更多</a>
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">最新文章</h2>
+      {
+        posts.length === 0 ? (
+          <p class="muted">还没有已发布的文章。</p>
+        ) : (
+          <ul class="post-list">
+            {posts.map((post) => (
+              <li>
+                <PostCard post={post} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p style="margin-top: 1.2rem;"><a href="/blog">查看全部文章 →</a></p>
+    </section>
+  </div>
+</BaseLayout>

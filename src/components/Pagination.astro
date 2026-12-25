@@ -1,0 +1,33 @@
+---
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  basePath?: string;
+}
+
+const { currentPage, lastPage, basePath = '/blog' } = Astro.props;
+
+function pageHref(page: number): string {
+  return page <= 1 ? basePath : `${basePath}/page/${page}`;
+}
+---
+
+{
+  lastPage > 1 && (
+    <nav class="pager" aria-label="文章分页">
+      {currentPage > 1 ? (
+        <a href={pageHref(currentPage - 1)}>← 上一页</a>
+      ) : (
+        <span class="muted">← 上一页</span>
+      )}
+      <span>
+        第 {currentPage} / {lastPage} 页
+      </span>
+      {currentPage < lastPage ? (
+        <a href={pageHref(currentPage + 1)}>下一页 →</a>
+      ) : (
+        <span class="muted">下一页 →</span>
+      )}
+    </nav>
+  )
+}

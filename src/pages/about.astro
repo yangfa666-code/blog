@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR_BIO, AUTHOR_NAME, GITHUB_URL, X_URL } from '../consts';
+---
+
+<BaseLayout
+  title="关于我"
+  description={`${AUTHOR_NAME} 的简介：AI 实践者，Google B2B SEO 咨询与 AI 外贸获客。`}
+>
+  <div class="wrap">
+    <article class="prose">
+      <p class="notice">
+        这是测试页。下面的介绍根据公开信息起草，站长稍后会自行修改。
+      </p>
+      <h1 class="page-title">关于我</h1>
+      <p>你好，我是 {AUTHOR_NAME}。</p>
+      <p>{AUTHOR_BIO}</p>
+      <p>
+        我关心的事情很具体：怎样把 AI 真正用进业务，而不是停在演示。这个博客用来记下可复用的做法、踩过的坑，以及还在验证中的想法。
+      </p>
+      <h2>我在做什么</h2>
+      <ul>
+        <li>Google B2B SEO 咨询：帮企业把搜索流量变成可跟进的询盘。</li>
+        <li>AI 驱动的外贸获客：用自动化流程发现、筛选和跟进潜在客户。</li>
+        <li>个人实验：给 AI Agent 接工具、接数据，把重复劳动交给机器。</li>
+      </ul>
+      <h2>找到我</h2>
+      <ul>
+        <li>
+          X：
+          <a href={X_URL} rel="me noopener noreferrer" target="_blank">{X_URL}</a>
+        </li>
+        <li>
+          GitHub：
+          <a href={GITHUB_URL} rel="me noopener noreferrer" target="_blank">{GITHUB_URL}</a>
+        </li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

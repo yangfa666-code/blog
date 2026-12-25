@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllTags, getPublishedPosts, tagHref } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+---
+
+<BaseLayout title="标签" description="按标签浏览博客文章。">
+  <div class="wrap">
+    <h1 class="page-title">标签</h1>
+    {
+      tags.size === 0 ? (
+        <p class="muted">还没有标签。</p>
+      ) : (
+        <ul class="tag-cloud">
+          {[...tags.entries()].map(([tag, count]) => (
+            <li>
+              <a href={tagHref(tag)}>
+                {tag}
+                <span class="muted">{count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</BaseLayout>
