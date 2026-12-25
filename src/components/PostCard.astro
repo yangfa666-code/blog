@@ -1,23 +1,28 @@
 ---
 import type { BlogPost } from '../utils/posts';
 import { postHref, tagHref } from '../utils/posts';
+import { readingTimeMinutes } from '../utils/reading-time';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
   post: BlogPost;
   heading?: 'h2' | 'h3';
+  featured?: boolean;
 }
 
-const { post, heading = 'h2' } = Astro.props;
+const { post, heading = 'h2', featured = false } = Astro.props;
 const Heading = heading;
+const minutes = readingTimeMinutes(post.body ?? '');
 ---
 
-<article class="post-card">
+<article class:list={['post-card', { featured }]}>
+  {featured && <p class="post-kicker">最新文章</p>}
   <Heading>
     <a href={postHref(post)}>{post.data.title}</a>
   </Heading>
   <p class="post-meta">
     <FormattedDate date={post.data.pubDate} />
+    <span>约 {minutes} 分钟</span>
   </p>
   <p>{post.data.description}</p>
   {

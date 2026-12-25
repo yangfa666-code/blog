@@ -9,20 +9,19 @@ const tags = getAllTags(posts);
 <BaseLayout title="标签" description="按标签浏览博客文章。">
   <div class="wrap">
     <h1 class="page-title">标签</h1>
+    <p class="page-lead">按主题浏览文章。每个标签后面是当前已发布的篇数。</p>
     {
       tags.size === 0 ? (
         <p class="muted">还没有标签。</p>
       ) : (
-        <ul class="tag-cloud">
+        <div class="topic-grid">
           {[...tags.entries()].map(([tag, count]) => (
-            <li>
-              <a href={tagHref(tag)}>
-                {tag}
-                <span class="muted">{count}</span>
-              </a>
-            </li>
+            <a class="topic-card" href={tagHref(tag)}>
+              <strong>{tag}</strong>
+              <span>{count} 篇</span>
+            </a>
           ))}
-        </ul>
+        </div>
       )
     }
   </div>

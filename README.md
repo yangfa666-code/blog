@@ -132,6 +132,6 @@ const SITE_URL = 'https://blog-dh2.pages.dev';
 
 - 网站标题、一句话介绍、X 和 GitHub 链接：`src/consts.ts`
 - 「关于我」页面：`src/pages/about.astro`（目前是测试页）
-- 示例文章：`src/content/blog/` 里带有「测试内容」标记的文章，可改可删
+- 草稿示例：`src/content/blog/draft-example.md`，不会发布到网站
 
-测试文章和关于页都是为了先把网站跑通，不代表最终对外文案。
+关于页目前仍是测试文案，站长稍后会自行修改。

@@ -10,9 +10,12 @@ import {
   SITE_TITLE,
   X_URL,
 } from '../consts';
-import { getPublishedPosts } from '../utils/posts';
+import { getAllTags, getPublishedPosts, tagHref } from '../utils/posts';
 
-const posts = (await getPublishedPosts()).slice(0, 5);
+const posts = await getPublishedPosts();
+const featured = posts[0];
+const latest = posts.slice(1, 6);
+const tags = getAllTags(posts);
 const site = Astro.site?.href ?? '';
 
 const jsonLd = [
@@ -43,30 +46,72 @@ const jsonLd = [
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={jsonLd}>
   <div class="wrap">
     <section class="hero">
+      <p class="eyebrow">AI 实践 · Google SEO · 外贸拓客</p>
       <h1>{SITE_TITLE}</h1>
-      <p>{SITE_TAGLINE}</p>
-      <p style="margin-top: 0.8rem;">
-        你好，我是 {AUTHOR_NAME}。这里记录我把 AI 用进 SEO、外贸拓客和日常自动化的过程。
-        <a href="/about">了解更多</a>
+      <p class="hero-tagline">{SITE_TAGLINE}</p>
+      <p class="hero-intro">
+        你好，我是 {AUTHOR_NAME}。我做 Google B2B SEO 咨询，也帮外贸企业用 AI
+        挖掘和跟进潜在客户。这里记下能落地的方法、流程和边界。
       </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/blog">阅读文章</a>
+        <a class="btn btn-secondary" href="/about">关于我</a>
+        <a class="btn btn-secondary" href={X_URL} rel="me noopener noreferrer" target="_blank">
+          X @fayang090444025
+        </a>
+      </div>
     </section>
 
-    <section>
-      <h2 class="section-title">最新文章</h2>
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">精选文章</h2>
+        <a class="section-link" href="/blog">全部文章 →</a>
+      </div>
       {
-        posts.length === 0 ? (
-          <p class="muted">还没有已发布的文章。</p>
+        featured ? (
+          <PostCard post={featured} featured />
         ) : (
+          <p class="muted">还没有已发布的文章。</p>
+        )
+      }
+    </section>
+
+    {
+      latest.length > 0 && (
+        <section class="section">
+          <div class="section-head">
+            <h2 class="section-title">更多文章</h2>
+          </div>
           <ul class="post-list">
-            {posts.map((post) => (
+            {latest.map((post) => (
               <li>
-                <PostCard post={post} />
+                <PostCard post={post} heading="h3" />
               </li>
             ))}
           </ul>
+        </section>
+      )
+    }
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title">主题</h2>
+        <a class="section-link" href="/tags">全部标签 →</a>
+      </div>
+      {
+        tags.size === 0 ? (
+          <p class="muted">还没有主题。</p>
+        ) : (
+          <div class="topic-grid">
+            {[...tags.entries()].map(([tag, count]) => (
+              <a class="topic-card" href={tagHref(tag)}>
+                <strong>{tag}</strong>
+                <span>{count} 篇</span>
+              </a>
+            ))}
+          </div>
         )
       }
-      <p style="margin-top: 1.2rem;"><a href="/blog">查看全部文章 →</a></p>
     </section>
   </div>
 </BaseLayout>

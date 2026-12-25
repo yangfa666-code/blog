@@ -27,7 +27,7 @@ const { tag, posts } = Astro.props;
   <div class="wrap">
     <p class="muted"><a href="/tags">全部标签</a></p>
     <h1 class="page-title">标签：{tag}</h1>
-    <p class="muted">{posts.length} 篇文章</p>
+    <p class="page-lead">{posts.length} 篇文章</p>
     <ul class="post-list">
       {
         posts.map((post) => (

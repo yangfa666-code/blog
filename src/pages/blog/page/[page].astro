@@ -28,7 +28,7 @@ const pagePosts = posts.slice(start, start + POSTS_PER_PAGE);
 >
   <div class="wrap">
     <h1 class="page-title">文章</h1>
-    <p class="muted">第 {currentPage} 页</p>
+    <p class="page-lead">第 {currentPage} 页</p>
     <ul class="post-list">
       {
         pagePosts.map((post) => (
